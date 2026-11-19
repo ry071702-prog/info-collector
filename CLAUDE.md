@@ -21,7 +21,7 @@ GitHub Actions の cron 実行を前提に、生データを `data/raw/`、分�
 - Notion: `notion-client`
 - 設定・モデル: `tomli`, `python-dotenv`, `pydantic`
 - リトライ・ログ: `tenacity`, `loguru`
-- サイト: Astro 6, Tailwind CSS 4, Node 20
+- サイト: Astro・Tailwind CSS (版は `site/package.json`、Node の版は `.github/workflows/publish_site.yml` を見る)
 - HTML/OG 画像解析: `selectolax`
 - 自動化: GitHub Actions cron
 
@@ -322,7 +322,7 @@ collector は `src/collectors/*.py` に置き、概ね `collect(sources, since) 
 - `health.yml`: 手動で `python -m src.admin.health`。
 - `notion_schema_init.yml`: 手動で `python -m src.admin.init_notion_schema`。
 - `notion_schema_prune.yml`: 手動で `python -m src.admin.prune_notion_schema`(旧 `Tags` multi_select を削除)。
-- `publish_site.yml`: `Process & Daily Digest` 成功後、または手動で Astro サイトを GitHub Pages にデプロイ。
+- `publish_site.yml`: `Process & Daily Digest` 成功後、または手動で Astro サイトを Cloudflare Pages にデプロイ (`wrangler pages deploy`)
 
 主な commit 対象:
 
@@ -397,10 +397,10 @@ collector は `src/collectors/*.py` に置き、概ね `collect(sources, since) 
 - env: `DISCORD_WEBHOOK_PRIORITY`, `DISCORD_WEBHOOK_OPS`, `DISCORD_WEBHOOK_ALERTS`
 - priority は S/A 通知、ops は運用通知、alerts は障害通知向けです。
 
-### Astro / GitHub Pages
+### Astro / Cloudflare Pages
 
 - 使用箇所: `site/`, `scripts/build_site_data.py`, `.github/workflows/publish_site.yml`
-- `publish_site.yml` は Python でサイトデータを生成し、Node 20 で Astro を build して Pages に deploy します。
+- `publish_site.yml` は Python でサイトデータを生成し、Astro を build して Cloudflare Pages に deploy する
 
 ---
 
@@ -518,7 +518,7 @@ DB に存在しないプロパティは schema が取得できた場合のみ落
 
 ## 🤖 自動メンテナンスエージェント向け (claude.ai/code/routines)
 
-このリポジトリには毎日 03:00 JST に動く自動メンテナンスエージェントが設定されている。エージェントが作業する際の **必読ルール**:
+このリポジトリには毎週日曜 03:00 台 (JST) に動く自動メンテナンスエージェントが設定されている (`.github/workflows/claude-nightly-maintenance.yml`)  エージェントが作業する際の **必読ルール**:
 
 ### ⛔ 絶対禁止
 - **実 API 通信** — 以下はすべてモック化必須:
