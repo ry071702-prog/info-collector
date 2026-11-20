@@ -7,7 +7,7 @@ site/public/audio/<date>.wav に保存 → publish_site でサイト配信され
 使い方:
     GEMINI_API_KEY=xxx python scripts/generate_digest_audio.py [YYYY-MM-DD]
 
-    DIGEST_AUDIO_MODEL で TTS モデルを上書き (既定 gemini-2.5-flash-preview-tts)
+    DIGEST_AUDIO_MODEL で TTS モデルを上書き (既定 gemini-3.8-flash-tts)
     DIGEST_AUDIO_VOICE で声を上書き (既定 Kore)
     DIGEST_AUDIO_FORCE=1 で既存があっても再生成
 """
@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIGEST_DIR = ROOT / "docs" / "digests"
 OUT_DIR = ROOT / "site" / "public" / "audio"
-DEFAULT_MODEL = "gemini-2.5-flash-preview-tts"
+DEFAULT_MODEL = "gemini-3.8-flash-tts"
 DEFAULT_VOICE = "Kore"
 MAX_HEADLINES = 5
 
