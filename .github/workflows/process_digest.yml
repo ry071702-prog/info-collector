@@ -78,7 +78,7 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DIGEST_AUDIO_MODEL: ${{ vars.DIGEST_AUDIO_MODEL || 'gemini-2.5-flash-preview-tts' }}
+          DIGEST_AUDIO_MODEL: ${{ vars.DIGEST_AUDIO_MODEL || 'gemini-3.8-flash-tts' }}
           DIGEST_AUDIO_VOICE: ${{ vars.DIGEST_AUDIO_VOICE || 'Kore' }}
         run: python scripts/generate_digest_audio.py
       - name: Commit
