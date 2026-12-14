@@ -72,7 +72,7 @@ export async function summarizeWithGemini(input: {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
           responseMimeType: "application/json",
-          temperature: 0.2,
+          thinkingConfig: { thinkingLevel: "low" },
         },
       }),
     });
@@ -87,6 +87,7 @@ export async function summarizeWithGemini(input: {
     const content = first?.content as Record<string, unknown> | undefined;
     const parts = Array.isArray(content?.parts) ? content.parts : [];
     const text = parts
+      .filter((part) => !(part && typeof part === "object" && "thought" in part && (part as { thought?: unknown }).thought))
       .map((part) => (part && typeof part === "object" && "text" in part ? String((part as { text: unknown }).text) : ""))
       .join("\n");
     return text ? parseGeminiJson(text) : null;
