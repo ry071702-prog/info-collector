@@ -19,6 +19,7 @@ genre は "neither" 固定で WatchSource を流用し、Genre Literal 拡張の
 from __future__ import annotations
 
 import argparse
+import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -72,7 +73,8 @@ def _brief(items: list[RawItem]) -> str:
         "     - 何が起きたか(主体・時期・規模を具体的に)\n"
         "     - 背景や前回からの変化(なぜ今これが起きたか)\n"
         "     - 業界・採用市場への意味合い\n"
-        "   最終行の末尾に `<URL|出典>` を置く。複数ソースがあれば並べる。\n"
+        "   最終行は `出典: <URL>` とし、URL をそのまま見せる(`<URL|出典>` のように表示名で隠さない)。"
+        "複数ソースがあれば1行に1つずつ並べる。\n"
         "3. 末尾に `*来週の注視点*` として2〜3行、続報を追うべき論点を書く。\n"
         "分量の目安: 全体で1200〜2000字。1トピック150〜250字。\n"
         "禁止: 挨拶・前置き・『以上です』等の締め・情報の水増しのための一般論。\n\n"
@@ -81,12 +83,27 @@ def _brief(items: list[RawItem]) -> str:
     return call_text(model=model, system=system, user=user, max_tokens=8192, temperature=0.3).strip()
 
 
+_SLACK_LABELED_LINK = re.compile(r"<(https?://[^|>\s]+)\|[^>]*>")
+_MD_LINK = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)")
+
+
+def _show_urls(text: str) -> str:
+    """表示名で隠したリンク(`<URL|出典>`・`[出典](URL)`)を URL がそのまま見える `<URL>` に戻す。
+
+    プロンプトで指示しても LLM が旧形式で書くことがあるので、投稿直前に機械的に揃える。
+    """
+    text = _SLACK_LABELED_LINK.sub(r"<\1>", text)
+    return _MD_LINK.sub(r"<\1>", text)
+
+
 def _post_slack(text: str) -> None:
     url = env("SLACK_WEBHOOK_INTEL") or env("SLACK_WEBHOOK_URL")
     if not url:
         log.warning("SLACK_WEBHOOK_INTEL / SLACK_WEBHOOK_URL 未設定。投稿スキップ")
         return
-    httpx.post(url, json={"text": text}, timeout=20.0).raise_for_status()
+    # URL を並べるとリンクのプレビューカードが何枚も付くので展開しない
+    payload = {"text": text, "unfurl_links": False, "unfurl_media": False}
+    httpx.post(url, json=payload, timeout=20.0).raise_for_status()
 
 
 def _today_label() -> str:
@@ -114,9 +131,9 @@ def main(argv: list[str] | None = None) -> None:
         except Exception as e:  # noqa: BLE001
             log.error(f"brief generation failed: {e}; fall back to raw list")
             body = "\n".join(
-                f"• *{it.author}*\n{it.text.strip()[:400]} <{it.url}|出典>" for it in fresh[:10]
+                f"• *{it.author}*\n{it.text.strip()[:400]}\n出典: <{it.url}>" for it in fresh[:10]
             )
-    message = f"{header}\n\n{body}"
+    message = f"{header}\n\n{_show_urls(body)}"
 
     if args.dry_run or is_dry_run():
         print(message)
