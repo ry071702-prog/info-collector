@@ -104,7 +104,8 @@ export const onRequestPost = async ({ request, env }: PagesContext) => {
       .run();
 
     const saved = await env.DB.prepare("SELECT * FROM saved_items WHERE id = ?").bind(item.id).first<SavedItemRow>();
-    return jsonResponse(request, { item: saved ? rowToSavedItem(saved) : item }, 201);
+    const summarized = summary !== null;
+    return jsonResponse(request, { item: saved ? rowToSavedItem(saved) : item, summarized }, 201);
   } catch (error) {
     return handleApiError(request, error);
   }

@@ -100,14 +100,14 @@ const home = (import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL 
         list.innerHTML = items.map(renderItem).join("");
         empty.classList.toggle("hidden", items.length > 0);
       };
-      const loadItems = async () => {
+      const loadItems = async ({ keepStatus = false } = {}) => {
         if (loading instanceof HTMLElement) loading.hidden = false;
         try {
           const response = await fetch("/api/collection", { headers: { Accept: "application/json" } });
           const data = await response.json();
           if (!response.ok) throw new Error(data.error || "読み込みに失敗しました");
           renderItems(Array.isArray(data.items) ? data.items : []);
-          setStatus("");
+          if (!keepStatus) setStatus("");
         } catch (error) {
           setStatus(error instanceof Error ? error.message : "読み込みに失敗しました", "error");
         } finally {
@@ -136,8 +136,9 @@ const home = (import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL 
           const data = await response.json();
           if (!response.ok) throw new Error(data.error || "保存に失敗しました");
           urlInput.value = ""; noteInput.value = "";
-          setStatus("保存しました", "success");
-          await loadItems();
+          const fallback = data.summarized === false;
+          setStatus(fallback ? "保存しました　AI要約はできなかったため、ページの説明文を入れています" : "保存しました", "success");
+          await loadItems({ keepStatus: fallback });
         } catch (error) {
           setStatus(error instanceof Error ? error.message : "保存に失敗しました", "error");
         } finally {

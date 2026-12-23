@@ -52,6 +52,15 @@ export async function summarizeWithGemini(input: {
 }): Promise<GeminiSummary | null> {
   if (!input.apiKey) return null;
 
+  const sanitizeLogDetail = (value: string) => {
+    const mask = (match: string) => "*".repeat(match.length);
+    return value
+      .replace(/https?:[^\s"']+/gi, mask)
+      .replaceAll(input.apiKey, mask)
+      .replaceAll(encodeURIComponent(input.apiKey), mask)
+      .slice(0, 300);
+  };
+
   const prompt = [
     "あなたは個人用ニュースコレクションの整理係です。",
     "以下の保存対象を日本語で整理し、JSONだけを返してください。",
@@ -78,7 +87,13 @@ export async function summarizeWithGemini(input: {
     });
 
     if (!response.ok) {
-      console.warn("Gemini request failed", response.status);
+      let detail = "";
+      try {
+        detail = sanitizeLogDetail(await response.text());
+      } catch {
+        // 本文を取得できない場合もステータスは記録する
+      }
+      console.warn("Gemini request failed", response.status, detail);
       return null;
     }
     const data = (await response.json()) as Record<string, unknown>;
@@ -92,7 +107,8 @@ export async function summarizeWithGemini(input: {
       .join("\n");
     return text ? parseGeminiJson(text) : null;
   } catch (error) {
-    console.warn("Gemini summarization skipped", error);
+    const message = error instanceof Error ? error.message : String(error);
+    console.warn("Gemini summarization skipped", sanitizeLogDetail(message));
     return null;
   }
 }
