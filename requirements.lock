@@ -8,19 +8,25 @@ anyio==4.15.1
     # via
     #   google-genai
     #   httpx
+    #   httpx2
 beautifulsoup4==4.15.0
     # via twscrape
-certifi==2026.7.22
+certifi==2026.11.20
     # via
+    #   curl-cffi
     #   httpcore
     #   httpx
     #   requests
 cffi==2.1.1
-    # via cryptography
+    # via
+    #   cryptography
+    #   curl-cffi
 charset-normalizer==3.5.1
     # via requests
 cryptography==50.0.1
     # via google-auth
+curl-cffi==0.17.1
+    # via twscrape
 distro==1.9.0
     # via google-genai
 fake-useragent==2.2.0
@@ -29,7 +35,7 @@ feedparser==6.0.14
     # via -r requirements.txt
 feedparser-sgmllib==2.1.0
     # via feedparser
-google-auth==2.62.0
+google-auth==2.63.7
     # via
     #   -r requirements.txt
     #   google-auth-oauthlib
@@ -37,28 +43,34 @@ google-auth==2.62.0
     #   gspread
 google-auth-oauthlib==1.4.1
     # via gspread
-google-genai==2.34.0
+google-genai==3.12.0
     # via -r requirements.txt
 gspread==6.2.1
     # via -r requirements.txt
 h11==0.16.0
-    # via httpcore
+    # via
+    #   httpcore
+    #   httpcore2
 httpcore==1.0.9
     # via httpx
-httpx==0.28.1
+httpcore2==2.18.2
+    # via httpx2
+httpx==0.29.0
     # via
     #   -r requirements.txt
-    #   google-genai
     #   notion-client
     #   twscrape
+httpx2==2.18.2
+    # via google-genai
 idna==3.19
     # via
     #   anyio
     #   httpx
+    #   httpx2
     #   requests
 iniconfig==2.3.0
     # via pytest
-loguru==0.7.3
+loguru==0.8.0
     # via
     #   -r requirements.txt
     #   twscrape
@@ -80,11 +92,11 @@ pyasn1-modules==0.4.2
     # via google-auth
 pycparser==3.0
     # via cffi
-pydantic==2.14.2
+pydantic==2.14.4
     # via
     #   -r requirements.txt
     #   google-genai
-pydantic-core==2.50.2
+pydantic-core==2.50.5
     # via pydantic
 pygments==2.21.0
     # via pytest
@@ -113,13 +125,18 @@ tenacity==9.1.4
     #   google-genai
 tomli==2.5.0
     # via -r requirements.txt
-twscrape==0.20.1
+truststore==0.10.5
+    # via
+    #   httpcore2
+    #   httpx2
+twscrape==0.21.1
     # via -r requirements.txt
 typing-extensions==4.16.0
     # via
     #   anyio
     #   beautifulsoup4
     #   google-genai
+    #   httpx2
     #   pydantic
     #   pydantic-core
     #   typing-inspection

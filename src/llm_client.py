@@ -126,7 +126,9 @@ _CLIENTS: dict[str, genai.Client] = {}
 def _client(api_key: str) -> genai.Client:
     client = _CLIENTS.get(api_key)
     if client is None:
-        client = genai.Client(api_key=api_key)
+        # google-genai 3.x changed the default API endpoint to v1; system_instruction
+        # only works reliably on v1beta, so pin it explicitly (matches daily-report-gen fix).
+        client = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
         _CLIENTS[api_key] = client
     return client
 
