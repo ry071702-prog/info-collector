@@ -1,10 +1,27 @@
 """Shared pytest fixtures and configuration."""
 from __future__ import annotations
 import os
+import shutil
+import tempfile
 from pathlib import Path
 from datetime import datetime
 import json
 import pytest
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_configure(config: pytest.Config) -> None:
+    # 収集時の import で logger.get() が走るため、fixture 開始前に切り替える
+    from src import logger
+
+    log_dir = Path(tempfile.mkdtemp(prefix="pytest-logs-"))
+    config.add_cleanup(lambda: shutil.rmtree(log_dir, ignore_errors=True))
+    patch = pytest.MonkeyPatch()
+    config.add_cleanup(patch.undo)
+    patch.setattr(logger, "logs_dir", lambda: log_dir)
+    patch.setattr(logger, "_initialized", False)
+    logger.setup()
+    config.add_cleanup(logger.logger.remove)
 
 
 @pytest.fixture
