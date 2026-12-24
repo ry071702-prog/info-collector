@@ -553,10 +553,11 @@ def normalize_inline_image_data(data: object) -> bytes:
 def generate_background_with_gemini(api_key: str, model: str, prompt: str) -> bytes:
     try:
         from google import genai  # google-genai (新 SDK)
+        from google.genai import types
     except ImportError:
         raise SystemExit("google-genai が必要です: pip install google-genai")
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
     response = client.models.generate_content(model=model, contents=prompt)
 
     image_bytes = None
