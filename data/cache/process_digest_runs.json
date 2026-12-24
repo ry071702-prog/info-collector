@@ -1,5 +1,11 @@
 [
   {
+    "timestamp": "2026-12-24T02:01:45.413940+00:00",
+    "classified": 242,
+    "raw_window_count": 298,
+    "stopped_early": false
+  },
+  {
     "timestamp": "2026-12-23T01:54:02.139847+00:00",
     "classified": 272,
     "raw_window_count": 333,
@@ -51,12 +57,6 @@
     "timestamp": "2026-12-15T15:53:16.573094+00:00",
     "classified": 362,
     "raw_window_count": 455,
-    "stopped_early": false
-  },
-  {
-    "timestamp": "2026-12-14T09:50:06.469119+00:00",
-    "classified": 230,
-    "raw_window_count": 296,
     "stopped_early": false
   }
 ]
