@@ -59,7 +59,7 @@ async def _collect_async(sources: list[WatchSource], since: datetime) -> list[Ra
             failures += 1
             log.error(f"X collection failed for {s.handle}: {e}")
     if failures and failures == len(sources):
-        circuit_breaker.trip(BREAKER, f"All {failures} sources failed")
+        circuit_breaker.trip(BREAKER, f"All {failures} sources failed", auto_reset_hours=2)
     return out
 
 

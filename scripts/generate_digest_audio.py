@@ -163,7 +163,7 @@ def main() -> None:
         raise SystemExit("google-genai が必要です: pip install google-genai")
 
     print(f"音声生成中… date={date} model={model} voice={voice} 見出し{len(headlines)}件")
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
     response = client.models.generate_content(
         model=model,
         contents=script,
