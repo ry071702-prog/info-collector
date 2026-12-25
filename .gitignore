@@ -51,6 +51,7 @@ site/node_modules/
 site/dist/
 site/.astro/
 site/.wrangler/
+.wrangler/
 site/src/data/articles.json
 site/public/articles.json
 site/public/og-cache/
