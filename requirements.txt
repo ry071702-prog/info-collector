@@ -1,12 +1,12 @@
-google-genai>=3.6.1
+google-genai>=3.12.0
 Pillow>=13.0.0
-twscrape>=0.21.1,<0.22
+twscrape>=0.22.0,<0.23
 feedparser>=6.0.14
 httpx>=0.29.0
 gspread>=6.2.1
-google-auth>=2.63.1
+google-auth>=2.63.7
 notion-client>=3.1.0
-python-dotenv>=1.2.4
+python-dotenv>=1.2.5
 pydantic>=2.14.4
 tomli>=2.5.0
 tenacity>=9.1.4
