@@ -70556,3 +70556,24 @@
 {"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-01T02:15:18.599333+00:00", "prompt_tokens": 3404, "output_tokens": 3248, "thinking_tokens": 0}
 {"model": "gemini-2.5-flash", "key_index": 1, "timestamp": "2027-01-01T02:15:28.702621+00:00", "prompt_tokens": 5740, "output_tokens": 1924, "thinking_tokens": 0}
 {"model": "gemini-3.8-flash-tts", "timestamp": "2027-01-01T02:15:54.178230+00:00", "prompt_tokens": 216, "output_tokens": 1458}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:14:29.599098+00:00", "prompt_tokens": 4354, "output_tokens": 1210, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:14:40.989646+00:00", "prompt_tokens": 6514, "output_tokens": 6510, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:14:52.584532+00:00", "prompt_tokens": 5098, "output_tokens": 6351, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:15:11.639828+00:00", "prompt_tokens": 9012, "output_tokens": 1327, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:15:14.296571+00:00", "prompt_tokens": 4220, "output_tokens": 1054, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:15:28.731267+00:00", "prompt_tokens": 9033, "output_tokens": 7269, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:15:31.303023+00:00", "prompt_tokens": 2630, "output_tokens": 1047, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:15:42.999583+00:00", "prompt_tokens": 5448, "output_tokens": 5777, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:15:45.201495+00:00", "prompt_tokens": 2467, "output_tokens": 815, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:16:01.433487+00:00", "prompt_tokens": 3742, "output_tokens": 1253, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:16:03.346539+00:00", "prompt_tokens": 3211, "output_tokens": 1013, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:16:18.142487+00:00", "prompt_tokens": 4513, "output_tokens": 7808, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:16:31.783713+00:00", "prompt_tokens": 4559, "output_tokens": 7073, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:16:33.629377+00:00", "prompt_tokens": 2270, "output_tokens": 777, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:16:36.226999+00:00", "prompt_tokens": 2643, "output_tokens": 1043, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:16:53.061428+00:00", "prompt_tokens": 3967, "output_tokens": 1298, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:16:53.784747+00:00", "prompt_tokens": 1167, "output_tokens": 202, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:17:08.043997+00:00", "prompt_tokens": 4894, "output_tokens": 7450, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash-lite", "key_index": 1, "timestamp": "2027-01-02T02:17:15.300093+00:00", "prompt_tokens": 3492, "output_tokens": 3159, "thinking_tokens": 0}
+{"model": "gemini-2.5-flash", "key_index": 1, "timestamp": "2027-01-02T02:17:32.619046+00:00", "prompt_tokens": 5674, "output_tokens": 1995, "thinking_tokens": 0}
+{"model": "gemini-3.8-flash-tts", "timestamp": "2027-01-02T02:17:54.188226+00:00", "prompt_tokens": 210, "output_tokens": 1324}
